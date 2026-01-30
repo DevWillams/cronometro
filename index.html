@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+
+    
+ <div>
+    <img src="img/temporizador.png" alt="cronometro">
+       <h2>cronômetro</h2>
+    <h1 id="display">00:00:00</h1>
+<button onclick="start()">Iniciar</button>
+<button onclick="pause()">Pausar</button>
+<button onclick="reset()">Resetar</button>
+
+</div>
+
+
+</body>
+
+
+<script>
+ 
+ let segundos = 0;
+let cronometro;
+
+function start() {
+    // Evita múltiplos intervalos se clicar várias vezes
+    if (!cronometro) {
+        cronometro = setInterval(atualizarTempo, 1000);
+    }
+}
+
+function pause() {
+    clearInterval(cronometro);
+    cronometro = null;
+}
+
+function reset() {
+    pause();
+    segundos = 0;
+    document.getElementById('display').innerText = "00:00:00";
+}
+
+function atualizarTempo() {
+    segundos++;
+    const hrs = Math.floor(segundos / 3600);
+    const mins = Math.floor((segundos % 3600) / 60);
+    const secs = segundos % 60;
+
+    // Formata com zero à esquerda (ex: 01:05:09)
+    const formato = [hrs, mins, secs]
+        .map(v => v < 10 ? "0" + v : v)
+        .join(":");
+    
+    document.getElementById('display').innerText = formato;
+}
+
+
+</script>
+
+
+</html>
